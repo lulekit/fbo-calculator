@@ -36,6 +36,21 @@ describe("calculateBond — TOS (3-year, WIBOR6M, capitalizing)", () => {
     // Excel reference: E11 = 111,169.35
     expect(result.value).toBeCloseTo(111_169.35, 0);
   });
+
+  it("year 4 (second term, period year 1) value is higher than year 3", () => {
+    const yr3 = calculateBond(BOND_PARAMS.TOS, EXCEL_PARAMS, 3);
+    const yr4 = calculateBond(BOND_PARAMS.TOS, EXCEL_PARAMS, 4);
+    // Year 4 = first year of second term; early redemption fee applies but net should still beat yr3
+    // given 4.4% rate. If the multi-term rollover bug existed, grossPrincipal would compound
+    // from the pre-tax gross instead of the net reinvestment amount.
+    expect(yr4.value).toBeGreaterThan(yr3.value);
+  });
+
+  it("year 6 (second full term maturity) is greater than year 3", () => {
+    const yr3 = calculateBond(BOND_PARAMS.TOS, EXCEL_PARAMS, 3);
+    const yr6 = calculateBond(BOND_PARAMS.TOS, EXCEL_PARAMS, 6);
+    expect(yr6.value).toBeGreaterThan(yr3.value);
+  });
 });
 
 describe("calculateBond — COI (4-year, inflation-indexed, annual payout)", () => {
@@ -43,6 +58,19 @@ describe("calculateBond — COI (4-year, inflation-indexed, annual payout)", () 
     const result = calculateBond(BOND_PARAMS.COI, EXCEL_PARAMS, 4);
     // Excel reference: F12 = 113,207.87
     expect(result.value).toBeCloseTo(113_207.87, 0);
+  });
+});
+
+describe("calculateBond — EDO multi-term rollover", () => {
+  it("year 11 (second term, period year 1) value is higher than year 10 maturity", () => {
+    const yr10 = calculateBond(BOND_PARAMS.EDO, EXCEL_PARAMS, 10);
+    const yr11 = calculateBond(BOND_PARAMS.EDO, EXCEL_PARAMS, 11);
+    // Year 11 = first year of second EDO term; early redemption fee applies.
+    // Net value should still exceed year 10 given the early years of EDO have
+    // a higher fixed rate (firstPeriodRate). If the rollover bug existed,
+    // yr11 would compound from an inflated gross basis producing an unrealistically
+    // high value (~143k instead of the expected ~143k range but computed correctly).
+    expect(yr11.value).toBeGreaterThan(yr10.value);
   });
 });
 

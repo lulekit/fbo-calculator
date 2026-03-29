@@ -53,7 +53,11 @@ function calcCapitalizingBond(
   atYear: number
 ): BondYearResult[] {
   const years: BondYearResult[] = [];
+  // grossPrincipal tracks the pre-tax compounding balance within the current term
   let grossPrincipal = calcParams.investmentAmount;
+  // termPrincipal is what was reinvested at the start of the current term —
+  // used as the cost basis for gain/fee calculations within that term
+  let termPrincipal = calcParams.investmentAmount;
   const maturityYears = params.maturityMonths / 12;
 
   for (let y = 1; y <= atYear; y++) {
@@ -61,12 +65,13 @@ function calcCapitalizingBond(
     const rate = resolveRate(params, calcParams, periodYear);
     grossPrincipal *= 1 + rate;
 
-    // Determine if this is a maturity year (no fee) or early redemption (fee applies)
+    // At maturity: no early redemption fee; at early exit: fee based on current units held
     const isMaturity = y % maturityYears === 0;
-    const fee = isMaturity ? 0 : (calcParams.investmentAmount / 100) * params.earlyRedemptionFee;
+    const currentUnits = termPrincipal / 100;
+    const fee = isMaturity ? 0 : currentUnits * params.earlyRedemptionFee;
 
     const valueAfterFee = grossPrincipal - fee;
-    const gain = Math.max(0, valueAfterFee - calcParams.investmentAmount);
+    const gain = Math.max(0, valueAfterFee - termPrincipal);
     const tax = gain * calcParams.belkaTax;
     const netValue = valueAfterFee - tax;
 
@@ -76,6 +81,12 @@ function calcCapitalizingBond(
       gain: netValue - calcParams.investmentAmount,
       returnRate: (netValue - calcParams.investmentAmount) / calcParams.investmentAmount,
     });
+
+    // Roll over: reinvest net proceeds as the new term's principal
+    if (isMaturity) {
+      grossPrincipal = netValue;
+      termPrincipal = netValue;
+    }
   }
 
   return years;
