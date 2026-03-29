@@ -20,13 +20,13 @@ export function ResultsSummary({ results }: ResultsSummaryProps) {
   const ikeSavings = bestIke ? bestIke.finalValue - first.finalValue : null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {/* Card 1 */}
       <Card>
-        <p className="text-xs font-semibold text-[#475569] uppercase tracking-wide mb-2">
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#475569] uppercase">
           Najlepszy wynik
         </p>
-        <div className="flex items-center gap-2 mb-1">
+        <div className="mb-1 flex items-center gap-2">
           <Badge type={first.type} />
           <span className="text-xl font-bold text-[#0f172a]">{formatPLN(first.finalValue)}</span>
         </div>
@@ -35,10 +35,10 @@ export function ResultsSummary({ results }: ResultsSummaryProps) {
 
       {/* Card 2 */}
       <Card>
-        <p className="text-xs font-semibold text-[#475569] uppercase tracking-wide mb-2">
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#475569] uppercase">
           Drugi wynik
         </p>
-        <div className="flex items-center gap-2 mb-1">
+        <div className="mb-1 flex items-center gap-2">
           <Badge type={second.type} />
           <span className="text-xl font-bold text-[#0f172a]">{formatPLN(second.finalValue)}</span>
         </div>
@@ -47,7 +47,7 @@ export function ResultsSummary({ results }: ResultsSummaryProps) {
 
       {/* Card 3 */}
       <Card>
-        <p className="text-xs font-semibold text-[#475569] uppercase tracking-wide mb-2">
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#475569] uppercase">
           Przewaga nad inflacją
         </p>
         <p className="text-xl font-bold text-[#0f172a]">{formatPLN(inflationAdvantage)}</p>
@@ -56,7 +56,7 @@ export function ResultsSummary({ results }: ResultsSummaryProps) {
 
       {/* Card 4 */}
       <Card>
-        <p className="text-xs font-semibold text-[#475569] uppercase tracking-wide mb-2">
+        <p className="mb-2 text-xs font-semibold tracking-wide text-[#475569] uppercase">
           IKE Obligacje
         </p>
         {ikeSavings !== null ? (

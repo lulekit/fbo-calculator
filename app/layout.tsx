@@ -12,14 +12,10 @@ export const metadata: Metadata = {
     "Porównaj 7 typów obligacji skarbowych i sprawdź ile zarobisz. Prosto, przejrzyście, bez żargonu finansowego.",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pl">
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
+      <body className={`${inter.className} flex min-h-screen flex-col`}>
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -30,14 +30,14 @@ export function CalculatorClient() {
   return (
     <div className="min-h-screen">
       <section
-        className="bg-gradient-to-br from-[#0f172a] to-[#1e3a5f] text-slate-200 px-6 py-10"
+        className="bg-gradient-to-br from-[#0f172a] to-[#1e3a5f] px-6 py-10 text-slate-200"
         aria-labelledby="hero-heading"
       >
-        <div className="max-w-4xl mx-auto">
-          <h1 id="hero-heading" className="text-2xl font-bold text-white mb-2">
+        <div className="mx-auto max-w-4xl">
+          <h1 id="hero-heading" className="mb-2 text-2xl font-bold text-white">
             Kalkulator Obligacji Skarbowych
           </h1>
-          <p className="text-slate-400 mb-8">
+          <p className="mb-8 text-slate-400">
             Sprawdź, ile zarobisz na obligacjach skarbowych i które wybrać przy Twoich założeniach.
           </p>
           <QuickStart
@@ -64,9 +64,9 @@ export function CalculatorClient() {
       </section>
 
       {results && (
-        <section className="px-6 py-8 max-w-4xl mx-auto" aria-label="Wyniki kalkulacji">
+        <section className="mx-auto max-w-4xl px-6 py-8" aria-label="Wyniki kalkulacji">
           <ResultsSummary results={results} />
-          <div className="mt-8 lg:grid lg:grid-cols-[1fr_auto] lg:gap-8 lg:items-start">
+          <div className="mt-8 lg:grid lg:grid-cols-[1fr_auto] lg:items-start lg:gap-8">
             <BondComparisonChart results={results} horizonYears={results.params.horizonYears} />
             <ResultsExplanation results={results} />
           </div>

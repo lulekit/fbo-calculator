@@ -9,22 +9,22 @@ const NAV_ITEMS = [
 export function Navbar() {
   return (
     <nav
-      className="bg-[#0f172a] text-slate-200 px-6 py-3 flex items-center justify-between"
+      className="flex items-center justify-between bg-[#0f172a] px-6 py-3 text-slate-200"
       aria-label="Główna nawigacja"
     >
       <Link
         href="/"
-        className="font-bold text-base text-white hover:text-sky-400 transition-colors"
+        className="text-base font-bold text-white transition-colors hover:text-sky-400"
       >
         <span aria-hidden="true">💰</span> FBO Narzędzia
       </Link>
 
-      <ul className="flex gap-6 text-sm items-center" role="list">
+      <ul className="flex items-center gap-6 text-sm" role="list">
         {NAV_ITEMS.map((item) => (
           <li key={item.label}>
             {item.comingSoon ? (
               <span
-                className="text-slate-500 cursor-default select-none"
+                className="cursor-default text-slate-500 select-none"
                 title="W przygotowaniu"
                 aria-label={`${item.label} — wkrótce`}
               >
@@ -34,7 +34,7 @@ export function Navbar() {
             ) : (
               <Link
                 href={item.href}
-                className="text-sky-400 font-semibold hover:text-sky-300 transition-colors"
+                className="font-semibold text-sky-400 transition-colors hover:text-sky-300"
               >
                 {item.label}
               </Link>

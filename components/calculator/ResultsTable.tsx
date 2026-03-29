@@ -28,9 +28,7 @@ function BondRow({ bond, inflationFinalValue, isIke = false }: RowProps) {
       <td className="px-4 py-3 whitespace-nowrap">
         <div className="flex items-center gap-2">
           <Badge type={bond.type} />
-          {isIke && (
-            <span className="text-xs text-blue-600 font-medium">IKE</span>
-          )}
+          {isIke && <span className="text-xs font-medium text-blue-600">IKE</span>}
         </div>
       </td>
       <td className="px-4 py-3 font-medium text-[#0f172a]">{formatPLN(bond.finalValue)}</td>
@@ -48,9 +46,9 @@ export function ResultsTable({ results }: ResultsTableProps) {
 
   return (
     <div className="overflow-x-auto rounded-[8px] border border-[#e2e8f0]">
-      <table className="w-full text-sm border-collapse">
+      <table className="w-full border-collapse text-sm">
         <thead>
-          <tr className="bg-slate-50 border-b border-[#e2e8f0]">
+          <tr className="border-b border-[#e2e8f0] bg-slate-50">
             <th className="px-4 py-3 text-left font-semibold text-[#475569]">Typ</th>
             <th className="px-4 py-3 text-left font-semibold text-[#475569]">Wartość końcowa</th>
             <th className="px-4 py-3 text-left font-semibold text-[#475569]">Zysk</th>
@@ -60,11 +58,7 @@ export function ResultsTable({ results }: ResultsTableProps) {
         </thead>
         <tbody>
           {rankedBonds.map((bond) => (
-            <BondRow
-              key={bond.type}
-              bond={bond}
-              inflationFinalValue={inflation.finalValue}
-            />
+            <BondRow key={bond.type} bond={bond} inflationFinalValue={inflation.finalValue} />
           ))}
           {ikeVariant &&
             [...ikeVariant]

@@ -17,15 +17,11 @@ const results = calculateAllBondsWithIke(DEFAULT_PARAMS);
 
 describe("BondComparisonChart", () => {
   it("renders without throwing", () => {
-    expect(() =>
-      render(<BondComparisonChart results={results} horizonYears={10} />)
-    ).not.toThrow();
+    expect(() => render(<BondComparisonChart results={results} horizonYears={10} />)).not.toThrow();
   });
 
   it("renders an svg element (Recharts output)", () => {
-    const { container } = render(
-      <BondComparisonChart results={results} horizonYears={10} />
-    );
+    const { container } = render(<BondComparisonChart results={results} horizonYears={10} />);
     // Recharts renders SVG; just verify it exists somewhere in the output
     expect(container.querySelector("svg") !== null || container.innerHTML.length > 0).toBe(true);
   });

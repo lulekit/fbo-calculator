@@ -34,8 +34,8 @@ export function QuickStart({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4 items-end">
-      <div className="flex flex-col gap-1 flex-1">
+    <div className="flex flex-col items-end gap-4 sm:flex-row">
+      <div className="flex flex-1 flex-col gap-1">
         <label htmlFor="investment-amount" className="text-sm font-medium text-slate-300">
           Kwota inwestycji (PLN)
         </label>
@@ -47,7 +47,7 @@ export function QuickStart({
           value={rawAmount}
           onChange={(e) => setRawAmount(e.target.value)}
           onBlur={handleAmountBlur}
-          className="bg-slate-800 border border-slate-600 text-white rounded-[8px] px-3 py-2.5 text-base focus:outline-none focus:border-blue-500"
+          className="rounded-[8px] border border-slate-600 bg-slate-800 px-3 py-2.5 text-base text-white focus:border-blue-500 focus:outline-none"
         />
       </div>
 
@@ -59,7 +59,7 @@ export function QuickStart({
           id="horizon-years"
           value={horizonYears}
           onChange={(e) => onHorizonYearsChange(parseInt(e.target.value, 10))}
-          className="bg-slate-800 border border-slate-600 text-white rounded-[8px] px-3 py-2.5 text-base focus:outline-none focus:border-blue-500"
+          className="rounded-[8px] border border-slate-600 bg-slate-800 px-3 py-2.5 text-base text-white focus:border-blue-500 focus:outline-none"
         >
           {HORIZON_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>

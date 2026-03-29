@@ -44,7 +44,13 @@ describe("QuickStart", () => {
 
   it("rounds amount to nearest 100 on blur", async () => {
     const onInvestmentAmountChange = vi.fn();
-    render(<QuickStart {...defaultProps} investmentAmount={10_000} onInvestmentAmountChange={onInvestmentAmountChange} />);
+    render(
+      <QuickStart
+        {...defaultProps}
+        investmentAmount={10_000}
+        onInvestmentAmountChange={onInvestmentAmountChange}
+      />
+    );
     const input = screen.getByLabelText(/kwota/i);
     await userEvent.clear(input);
     await userEvent.type(input, "10350");

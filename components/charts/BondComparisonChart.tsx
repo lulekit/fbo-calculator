@@ -22,18 +22,14 @@ interface BondComparisonChartProps {
 export function BondComparisonChart({ results, horizonYears }: BondComparisonChartProps) {
   const data = Array.from({ length: horizonYears }, (_, i) => ({
     year: i + 1,
-    ...Object.fromEntries(
-      results.bonds.map((b) => [b.type, Math.round(b.yearlyResults[i].value)])
-    ),
+    ...Object.fromEntries(results.bonds.map((b) => [b.type, Math.round(b.yearlyResults[i].value)])),
     deposit: Math.round(results.deposit.yearlyResults[i].value),
     inflation: Math.round(results.inflation.yearlyResults[i].value),
   }));
 
   return (
     <div className="w-full">
-      <h2 className="text-base font-semibold text-[#0f172a] mb-4">
-        Wartość inwestycji w czasie
-      </h2>
+      <h2 className="mb-4 text-base font-semibold text-[#0f172a]">Wartość inwestycji w czasie</h2>
       <ResponsiveContainer width="100%" height={320}>
         <LineChart data={data} margin={{ top: 4, right: 16, bottom: 4, left: 16 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -54,17 +50,13 @@ export function BondComparisonChart({ results, horizonYears }: BondComparisonCha
                 ? "Lokata"
                 : name === "inflation"
                   ? "Inflacja"
-                  : BOND_LABELS[name as keyof typeof BOND_LABELS]?.name ?? String(name),
+                  : (BOND_LABELS[name as keyof typeof BOND_LABELS]?.name ?? String(name)),
             ]}
             labelFormatter={(label) => `Rok ${label}`}
           />
           <Legend
             formatter={(value: string) =>
-              value === "deposit"
-                ? "Lokata"
-                : value === "inflation"
-                  ? "Inflacja"
-                  : value
+              value === "deposit" ? "Lokata" : value === "inflation" ? "Inflacja" : value
             }
           />
           {results.bonds.map((b) => (
