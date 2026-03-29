@@ -1,6 +1,6 @@
-import type { BondParams } from "@/lib/bonds/types";
+import type { BondParams, BondType } from "@/lib/bonds/types";
 
-export const BOND_PARAMS: Record<string, BondParams> = {
+export const BOND_PARAMS: Record<BondType, BondParams> = {
   ROR: {
     type: "ROR",
     maturityMonths: 12,
