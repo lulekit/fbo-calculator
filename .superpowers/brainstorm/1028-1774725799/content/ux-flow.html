@@ -1,0 +1,96 @@
+<h2>Pytanie 5: Jak użytkownik wchodzi w interakcję z kalkulatorem?</h2>
+<p class="subtitle">Trzy podejścia do głównego UX flow — wybierz jedno</p>
+
+<div class="cards">
+
+  <!-- Option A: Wizard -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;background:var(--bg);">
+      <div style="font-size:.7em;font-family:monospace;line-height:1.6;">
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <div style="background:var(--accent);color:#fff;border-radius:12px;padding:2px 10px;font-size:1em;">① Kwota</div>
+          <div style="background:var(--border);border-radius:12px;padding:2px 10px;color:var(--muted);">② Założenia</div>
+          <div style="background:var(--border);border-radius:12px;padding:2px 10px;color:var(--muted);">③ Wyniki</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-weight:600;margin-bottom:6px;font-size:1.1em;">Ile chcesz zainwestować?</div>
+          <div style="background:var(--bg);border:1px solid var(--accent);border-radius:4px;padding:6px 10px;margin-bottom:8px;">100 000 zł</div>
+          <div style="background:var(--accent);color:#fff;border-radius:6px;padding:6px 16px;display:inline-block;cursor:pointer;">Dalej →</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. Kreator krok po kroku (Wizard)</h3>
+      <p>Użytkownik przechodzi przez 3 ekrany: kwota → założenia ekonomiczne → wyniki. Każdy krok jest prosty i skupiony. Najlepszy dla początkujących.</p>
+      <div class="pros-cons" style="font-size:.85em;margin-top:8px;">
+        <div class="pros"><h4>Zalety</h4><ul><li>Minimalny cognitive load</li><li>Edukuje w trakcie</li><li>Mobilnie idealne</li></ul></div>
+        <div class="cons"><h4>Wady</h4><ul><li>Trudniej porównywać scenariusze</li><li>Więcej kliknięć do wyniku</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: Live dashboard -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:12px;background:var(--bg);">
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:8px;font-size:.7em;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-weight:600;margin-bottom:8px;">Parametry</div>
+          <div style="margin-bottom:6px;"><span style="color:var(--muted);">Kwota</span><br><span style="font-weight:600;">100 000 zł</span></div>
+          <div style="margin-bottom:6px;"><span style="color:var(--muted);">Inflacja</span><br><span style="font-weight:600;">4,5%</span></div>
+          <div style="margin-bottom:6px;"><span style="color:var(--muted);">NBP</span><br><span style="font-weight:600;">5,75%</span></div>
+          <div style="margin-bottom:6px;"><span style="color:var(--muted);">Horyzont</span><br><span style="font-weight:600;">10 lat</span></div>
+          <div style="margin-bottom:6px;"><span style="color:var(--muted);">IKE</span><br><span style="font-weight:600;">Tak</span></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-weight:600;margin-bottom:6px;">Wyniki — aktualizacja na żywo</div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;justify-content:space-between;"><span>EDO</span><span style="color:var(--accent);font-weight:700;">149 305 zł</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>ROS</span><span style="color:var(--accent);">139 361 zł</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>COI</span><span>135 144 zł</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>TOS</span><span>141 593 zł</span></div>
+          </div>
+          <div style="margin-top:8px;height:40px;background:var(--bg);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--muted);">wykres →</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. Panel z live preview</h3>
+      <p>Wszystkie inputy po lewej, wyniki po prawej — aktualizują się na żywo przy każdej zmianie parametru. Jedno miejsce, pełna kontrola.</p>
+      <div class="pros-cons" style="font-size:.85em;margin-top:8px;">
+        <div class="pros"><h4>Zalety</h4><ul><li>Szybka eksploracja scenariuszy</li><li>Profesjonalne wrażenie</li><li>Jeden widok = wszystko</li></ul></div>
+        <div class="cons"><h4>Wady</h4><ul><li>Więcej elementów na raz</li><li>Trudniejszy na mobile</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Hybrid -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:12px;background:var(--bg);">
+      <div style="font-size:.7em;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;">
+          <div style="font-weight:600;margin-bottom:6px;">Szybki start — 2 kluczowe pytania:</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><span style="color:var(--muted);display:block;margin-bottom:2px;">Kwota inwestycji</span><div style="background:var(--bg);border:1px solid var(--accent);border-radius:4px;padding:4px 8px;">100 000 zł</div></div>
+            <div><span style="color:var(--muted);display:block;margin-bottom:2px;">Horyzont</span><div style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:4px 8px;">10 lat ▾</div></div>
+          </div>
+          <div style="background:var(--accent);color:#fff;border-radius:6px;padding:5px;text-align:center;margin-top:8px;">Oblicz →</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;">
+          <div style="font-weight:600;margin-bottom:4px;">Wyniki + rozwiń parametry zaawansowane ▾</div>
+          <div style="color:var(--muted);font-size:.9em;">inflacja, NBP, WIBOR, IKE…</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. Hybrydowy: szybki start + szczegóły</h3>
+      <p>2 obowiązkowe pytania (kwota + horyzont) → natychmiastowy wynik z domyślnymi założeniami → opcja rozwinięcia zaawansowanych parametrów dla chętnych.</p>
+      <div class="pros-cons" style="font-size:.85em;margin-top:8px;">
+        <div class="pros"><h4>Zalety</h4><ul><li>Działa dla każdego poziomu</li><li>Natychmiastowa wartość</li><li>Skalowalne na ekosystem</li></ul></div>
+        <div class="cons"><h4>Wady</h4><ul><li>Wymaga dobrych wartości domyślnych</li><li>Nieco bardziej złożony do zbudowania</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<p style="margin-top:16px;color:var(--muted);font-size:.9em;">💡 Moja rekomendacja: <strong>C (hybryda)</strong> — najlepiej łączy prostotę dla początkujących z mocą dla zaawansowanych. Szybki start bez bariery wejścia, ale pełna głębokość dla tych, którzy chcą eksplorować.</p>

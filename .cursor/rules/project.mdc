@@ -1,0 +1,14 @@
+# AI Rules for FBO – Polish Treasury Bond Calculator
+
+Polish Treasury Bond Calculator is the first part of the Finanse Bardzo Osobiste (FBO) financial tools ecosystem. A standalone web application for comparing all 7 types of Polish treasury bonds (ROR, DOR, TOS, COI, EDO, ROS, ROD) and the IKE (Individual Retirement Account) variant. Targeted at people with no investment experience — the calculator both computes and educates. All calculations run entirely client-side (pure TypeScript functions mirroring the FBO Excel calculator logic, April 2026). No backend, no user accounts. Ecosystem-ready architecture — prepared for expansion with additional tools (portfolio simulator, risk analyzer).
+
+## Tech Stack
+
+- **Runtime/Framework:** Next.js 15 (App Router), TypeScript
+- **Styling:** Tailwind CSS with CSS variables (design tokens)
+- **State management:** Zustand
+- **Charts:** Recharts
+- **Package manager:** pnpm
+- **Linting:** ESLint
+- **Formatting:** Prettier
+
