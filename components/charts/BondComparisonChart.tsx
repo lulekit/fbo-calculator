@@ -30,8 +30,8 @@ export function BondComparisonChart({ results, horizonYears }: BondComparisonCha
   return (
     <div className="w-full">
       <h2 className="mb-4 text-base font-semibold text-[#0f172a]">Wartość inwestycji w czasie</h2>
-      <ResponsiveContainer width="100%" height={320}>
-        <LineChart data={data} margin={{ top: 4, right: 16, bottom: 4, left: 16 }}>
+      <ResponsiveContainer width="100%" height={480}>
+        <LineChart data={data} margin={{ top: 4, right: 24, bottom: 4, left: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis
             dataKey="year"
@@ -40,8 +40,8 @@ export function BondComparisonChart({ results, horizonYears }: BondComparisonCha
           />
           <YAxis
             tickFormatter={(v: number) => formatPLN(v)}
-            tick={{ fontSize: 11, fill: "#475569" }}
-            width={80}
+            tick={{ fontSize: 12, fill: "#475569" }}
+            width={100}
           />
           <Tooltip
             formatter={(value, name) => [
