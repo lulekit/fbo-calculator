@@ -3,6 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "IKE Obligacje | FBO Narzędzia",
+  description:
+    "Kalkulator IKE Obligacje w przygotowaniu. Już teraz uwzględnij IKE w głównym kalkulatorze obligacji skarbowych.",
 };
 
 export default function IkeObligacjePage() {

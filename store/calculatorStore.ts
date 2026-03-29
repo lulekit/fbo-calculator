@@ -34,7 +34,7 @@ export const useCalculatorStore = create<CalculatorState>()(
 
       reset: () =>
         set(() => ({
-          params: DEFAULT_PARAMS,
+          params: { ...DEFAULT_PARAMS, inflationByYear: [...DEFAULT_PARAMS.inflationByYear] },
           results: null,
           isCalculated: false,
         })),

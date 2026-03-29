@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const NAV_ITEMS = [
-  { label: "Obligacje", href: "/kalkulator-obligacji", active: true },
+  { label: "Obligacje", href: "/kalkulator-obligacji" },
   { label: "IKE Obligacje", href: "/ike-obligacje", comingSoon: true },
   { label: "Portfel", href: "#", comingSoon: true },
 ];
@@ -13,10 +13,10 @@ export function Navbar() {
       aria-label="Główna nawigacja"
     >
       <Link
-        href="/kalkulator-obligacji"
+        href="/"
         className="font-bold text-base text-white hover:text-sky-400 transition-colors"
       >
-        💰 FBO Narzędzia
+        <span aria-hidden="true">💰</span> FBO Narzędzia
       </Link>
 
       <ul className="flex gap-6 text-sm items-center" role="list">
