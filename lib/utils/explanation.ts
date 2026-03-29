@@ -1,5 +1,4 @@
 import type { AllBondsResult } from "@/lib/bonds/types";
-import { BOND_LABELS } from "@/lib/utils/bondMeta";
 import { formatPLN, formatPercent } from "@/lib/utils/format";
 import { BOND_PARAMS } from "@/lib/constants/bondParams";
 
@@ -35,9 +34,6 @@ export function generateExplanation(results: AllBondsResult): string {
     : `Odsetki wypłacane regularnie trafiają na konto oszczędnościowe i tam pracują dalej. `;
 
   const summaryPart = `Po ${horizonLabel} inwestycja ${formatPLN(results.params.investmentAmount)} urośnie do ${finalValue}, generując ${gain} zysku — to najlepszy wynik w Twoim scenariuszu.`;
-
-  // Confirm BOND_LABELS import is used (suppresses unused variable lint warning)
-  void BOND_LABELS;
 
   return `${ratePart}${capitalizationPart}${summaryPart}`;
 }
