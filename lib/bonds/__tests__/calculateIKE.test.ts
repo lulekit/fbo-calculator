@@ -26,4 +26,9 @@ describe("calculateAllBondsWithIke", () => {
     const result = calculateAllBondsWithIke({ ...IKE_PARAMS, includeIke: false });
     expect(result.ikeVariant).toBeNull();
   });
+
+  it("ikeVariant contains results for all 7 bond types", () => {
+    const result = calculateAllBondsWithIke(IKE_PARAMS);
+    expect(result.ikeVariant).toHaveLength(7);
+  });
 });
