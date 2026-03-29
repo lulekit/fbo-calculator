@@ -67,7 +67,7 @@ export function CalculatorClient() {
         <section className="px-6 py-8 max-w-4xl mx-auto" aria-label="Wyniki kalkulacji">
           <ResultsSummary results={results} />
           <div className="mt-8 lg:grid lg:grid-cols-[1fr_auto] lg:gap-8 lg:items-start">
-            <BondComparisonChart results={results} horizonYears={params.horizonYears} />
+            <BondComparisonChart results={results} horizonYears={results.params.horizonYears} />
             <ResultsExplanation results={results} />
           </div>
           <div className="mt-8">
