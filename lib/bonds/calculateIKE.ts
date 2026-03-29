@@ -25,11 +25,10 @@ function calculateIkeBond(
 
   for (let y = 1; y <= calcParams.horizonYears; y++) {
     const result = calculateBond(params, ikeParams, y);
-
-    // Deduct IKE annual fee on the portfolio value at end of each year
-    // Fee rate depends on the year: index 0 = year 1 (no fee), index 1 = year 2, etc.
-    const feeRateIndex = Math.min(y - 1, IKE_ANNUAL_FEE_RATES.length - 1);
-    const feeRate = IKE_ANNUAL_FEE_RATES[feeRateIndex];
+    // Fee is applied to the snapshot value at year y (the value if redeemed at year y).
+    // This is consistent with how calculateAllBonds treats yearly results — each year
+    // is an independent "what would I have if I redeemed today" calculation.
+    const feeRate = IKE_ANNUAL_FEE_RATES[Math.min(y - 1, IKE_ANNUAL_FEE_RATES.length - 1)];
     const valueAfterFee = result.value * (1 - feeRate);
 
     allYearResults.push({
