@@ -38,20 +38,7 @@ export function HeroSection() {
             </Link>
             <Link
               href="#nasze-narzedzia"
-              className="rounded-md border-2 px-8 py-4 text-center text-lg font-bold transition-all active:scale-95"
-              style={{
-                borderColor: "var(--color-text-primary)",
-                color: "var(--color-text-primary)",
-              }}
-              onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor =
-                  "var(--color-text-primary)";
-                (e.currentTarget as HTMLElement).style.color = "#ffffff";
-              }}
-              onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-                (e.currentTarget as HTMLElement).style.color = "var(--color-text-primary)";
-              }}
+              className="rounded-md border-2 border-[#2e2e2e] px-8 py-4 text-center text-lg font-bold text-[#2e2e2e] transition-all active:scale-95 hover:bg-[#2e2e2e] hover:text-white"
             >
               Dowiedz się więcej
             </Link>
@@ -59,7 +46,7 @@ export function HeroSection() {
         </div>
 
         {/* Prawa kolumna: dekoracyjna karta wykresu */}
-        <div className="relative">
+        <div className="relative" aria-hidden="true">
           <div
             className="ml-auto max-w-md rotate-2 rounded-xl border p-8 shadow-2xl transition-transform duration-500 hover:rotate-0"
             style={{
