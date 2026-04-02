@@ -1,0 +1,68 @@
+{
+  "stitch": {
+    "projectId": "8060201317562710871",
+    "projectName": "FBO Narzędzia",
+    "projectUrl": "https://stitch.withgoogle.com/projects/8060201317562710871",
+    "designSystemId": "assets/7207700198844467682",
+    "designSystemName": "FBO Design System",
+    "createdAt": "2026-04-02"
+  },
+  "theme": {
+    "colorMode": "LIGHT",
+    "colorVariant": "FIDELITY",
+    "customColor": "#d3544a",
+    "colors": {
+      "primary": "#d3544a",
+      "primaryHover": "#c04840",
+      "primaryFg": "#ffffff",
+      "dark": "#171717",
+      "darkSecondary": "#2e2e2e",
+      "bgPage": "#ffffff",
+      "bgSurface": "#f4f4f4",
+      "textPrimary": "#2e2e2e",
+      "textSecondary": "#666666",
+      "textMuted": "#999999",
+      "border": "#e6e6e6",
+      "borderStrong": "#dddddd",
+      "success": "#48c237",
+      "info": "#3182ce",
+      "warning": "#d97706",
+      "error": "#dc2626"
+    },
+    "fonts": {
+      "headline": "MONTSERRAT",
+      "body": "SOURCE_SANS_THREE",
+      "label": "SOURCE_SANS_THREE"
+    },
+    "roundness": "ROUND_EIGHT"
+  },
+  "screens": [
+    {
+      "id": "4cde3802aad14d48af154beabdc6f72a",
+      "title": "FBO Kalkulator Obligacji Skarbowych",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 4212,
+      "htmlFile": "01-kalkulator-obligacji.html",
+      "pngFile": "01-kalkulator-obligacji.png"
+    },
+    {
+      "id": "5fade1a1b18d43ce841c5c3e51c4467d",
+      "title": "Dashboard FBO Narzędzia",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 5096,
+      "htmlFile": "02-dashboard.html",
+      "pngFile": "02-dashboard.png"
+    },
+    {
+      "id": "181c8fc85cfa4bb49cba7ce83581b44c",
+      "title": "FBO Narzędzia Home Dashboard",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 3932,
+      "htmlFile": "03-dashboard-wariant.html",
+      "pngFile": "03-dashboard-wariant.png"
+    }
+  ]
+}

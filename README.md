@@ -93,6 +93,50 @@ store/
 - **IKE mode**: Belka tax replaced by an annual management fee (0.16% in year 1, declining to 0.10% from year 9 onward).
 - **Early redemption fee**: applied when the horizon falls mid-term (e.g. cashing a 10-year EDO after 7 years).
 
+## Design System
+
+Visual identity based on the [marciniwuc.com](https://marciniwuc.com) brand palette. Design assets are stored in [`docs/mockups/stitch/`](docs/mockups/stitch/).
+
+### Stitch project
+
+| | |
+|-|--|
+| **Project** | [FBO Narzędzia](https://stitch.withgoogle.com/projects/8060201317562710871) |
+| **Design system** | FBO Design System (`assets/7207700198844467682`) |
+
+### Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--color-primary` | `#d3544a` | CTA buttons, active nav, accents |
+| `--color-primary-hover` | `#c04840` | Button hover state |
+| `--color-bg-dark` | `#171717` | Footer, dark sections |
+| `--color-bg-surface` | `#f4f4f4` | Hero, card backgrounds |
+| `--color-text-primary` | `#2e2e2e` | Body text |
+| `--color-text-secondary` | `#666666` | Subtitles, labels |
+| `--color-border` | `#e6e6e6` | Card borders, dividers |
+| `--color-success` | `#48c237` | Positive values, gains |
+| `--color-info` | `#3182ce` | Links, informational |
+
+All tokens are defined as CSS variables in [`app/globals.css`](app/globals.css).
+
+### Typography
+
+| Role | Font | Weight |
+|------|------|--------|
+| Headlines | Montserrat | 700 / 800 |
+| Body | Source Sans 3 | 400 / 600 |
+
+Loaded via `next/font/google` in [`app/layout.tsx`](app/layout.tsx) and exposed as `--font-montserrat` / `--font-source-sans` CSS variables.
+
+### Mockups
+
+| File | Screen |
+|------|--------|
+| [`01-kalkulator-obligacji.html/png`](docs/mockups/stitch/01-kalkulator-obligacji.html) | Kalkulator Obligacji Skarbowych |
+| [`02-dashboard.html/png`](docs/mockups/stitch/02-dashboard.html) | Home dashboard — tool grid |
+| [`03-dashboard-wariant.html/png`](docs/mockups/stitch/03-dashboard-wariant.html) | Home dashboard — variant |
+
 ## License
 
 Private — all rights reserved.

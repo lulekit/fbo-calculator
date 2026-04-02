@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FBO Narzędzia - Finanse Bardzo Osobiste</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Source+Sans+3:wght@400;600&amp;family=Work+Sans:wght@400;600&amp;family=Manrope:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#008472",
+              "secondary-container": "#ffb0a7",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed-variant": "#005045",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#e2e2e2",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#6dd9c3",
+              "on-tertiary": "#ffffff",
+              "tertiary": "#00685a",
+              "on-secondary-fixed": "#380c0a",
+              "on-primary-fixed-variant": "#881d1a",
+              "inverse-surface": "#2f3131",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#6e3731",
+              "on-primary": "#ffffff",
+              "primary-fixed": "#ffdad6",
+              "primary": "#a6332c",
+              "inverse-primary": "#ffb4ab",
+              "surface-container-high": "#e8e8e8",
+              "surface": "#f9f9f9",
+              "on-surface-variant": "#58413f",
+              "surface-bright": "#f9f9f9",
+              "surface-container-low": "#f3f3f3",
+              "tertiary-fixed": "#8af5df",
+              "surface-tint": "#a9362e",
+              "secondary": "#8a4d47",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#ffb4ab",
+              "surface-container": "#eeeeee",
+              "on-primary-fixed": "#410002",
+              "background": "#f9f9f9",
+              "outline-variant": "#dfbfbb",
+              "primary-container": "#c74b42",
+              "secondary-fixed": "#ffdad6",
+              "secondary-fixed-dim": "#ffb4ab",
+              "surface-dim": "#dadada",
+              "outline": "#8b716e",
+              "on-tertiary-fixed": "#00201b",
+              "on-secondary-container": "#7a403a",
+              "on-background": "#1a1c1c",
+              "surface-variant": "#e2e2e2",
+              "inverse-on-surface": "#f1f1f1",
+              "on-surface": "#1a1c1c",
+              "on-primary-container": "#fffbff",
+              "on-tertiary-container": "#f4fffa",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Montserrat", "Manrope"],
+              "body": ["Source Sans 3", "Work Sans"],
+              "label": ["Montserrat", "Work Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-md shadow-sm shadow-black/5">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-16">
+<div class="flex items-center gap-2 cursor-pointer active:scale-95 transition-transform">
+<span class="font-['Montserrat'] font-bold text-xl tracking-tight text-[#a6332c]">FBO</span>
+<span class="font-['Montserrat'] font-normal text-xl tracking-tight text-on-surface">Narzędzia</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-['Source_Sans_3'] font-normal text-base">
+<a class="text-[#a6332c] font-bold border-b-2 border-[#a6332c] pb-1" href="#">Kalkulatory</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-[#a6332c] transition-colors" href="#">Blog</a>
+<a class="text-neutral-600 dark:text-neutral-400 hover:text-[#a6332c] transition-colors" href="#">O projekcie</a>
+</div>
+<button class="bg-primary hover:opacity-80 transition-all duration-300 text-on-primary px-6 py-2 rounded-lg font-bold cursor-pointer active:scale-95">
+                Zaloguj się
+            </button>
+</div>
+</nav>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="bg-[#f4f4f4] py-24 md:py-32 overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 z-10">
+<h1 class="font-['Montserrat'] font-extrabold text-5xl md:text-7xl text-on-surface leading-tight tracking-tight mb-6">
+                        Twoje finanse, <br/><span class="text-primary">prosto wytłumaczone.</span>
+</h1>
+<p class="font-['Source_Sans_3'] text-xl md:text-2xl text-on-surface-variant leading-relaxed mb-10 max-w-2xl">
+                        Darmowe kalkulatory i narzędzia dla każdego, kto chce świadomie inwestować i budować swoją wolność finansową.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+                            Zacznij teraz
+                        </button>
+<button class="bg-surface-container-highest text-on-surface px-8 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all active:scale-95">
+                            Dowiedz się więcej
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative hidden lg:block">
+<div class="absolute -top-20 -right-20 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+<div class="relative bg-surface-container-lowest p-8 rounded-2xl shadow-xl shadow-black/5 transform rotate-2">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="insights">insights</span>
+</div>
+<div>
+<div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider font-label">Analiza rynkowa</div>
+<div class="text-lg font-bold font-headline">Zysk z obligacji EDO</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-1/2"></div>
+</div>
+<div class="pt-4 flex justify-between items-end">
+<div>
+<div class="text-3xl font-bold font-headline text-primary">+8.5%</div>
+<div class="text-sm text-on-surface-variant">Realna stopa zwrotu</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-4xl" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tools Grid Section -->
+<section class="bg-white py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<span class="font-['Montserrat'] font-bold text-sm tracking-widest text-primary uppercase mb-4 block">Ekosystem FBO</span>
+<h2 class="font-['Montserrat'] font-bold text-4xl md:text-5xl text-on-surface tracking-tight">Nasze narzędzia</h2>
+</div>
+<p class="max-w-md text-on-surface-variant leading-relaxed">
+                        Zaprojektowane by wspierać Cię w każdej decyzji inwestycyjnej. Bez skomplikowanego języka, tylko fakty i liczby.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Tool 1: Active -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl border-b-4 border-transparent hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 relative overflow-hidden">
+<div class="w-14 h-14 bg-surface-container-low rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="bar_chart">bar_chart</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">Kalkulator Obligacji Skarbowych</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Porównaj 7 typów obligacji i oblicz zysk z uwzględnieniem inflacji i podatku.</p>
+<a class="text-[#a6332c] font-bold flex items-center gap-2 group-hover:gap-4 transition-all" href="#">
+                            Otwórz <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Tool 2: Active -->
+<div class="group bg-surface-container-lowest p-8 rounded-xl border-b-4 border-transparent hover:border-primary transition-all duration-300 shadow-sm hover:shadow-xl hover:-translate-y-1 relative overflow-hidden">
+<div class="w-14 h-14 bg-surface-container-low rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="savings">savings</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">IKE Obligacje</h3>
+<p class="text-on-surface-variant leading-relaxed mb-8">Sprawdź ile zaoszczędzisz na podatku Belki w ramach konta IKE Obligacje w PKO BP.</p>
+<a class="text-[#a6332c] font-bold flex items-center gap-2 group-hover:gap-4 transition-all" href="#">
+                            Otwórz <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Tool 3: Coming Soon -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 opacity-70 grayscale-[0.5] relative">
+<div class="absolute top-6 right-6 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            Wkrótce
+                        </div>
+<div class="w-14 h-14 bg-surface-variant rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="pie_chart">pie_chart</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">Kalkulator Portfela</h3>
+<p class="text-on-surface-variant leading-relaxed">Analiza składu i ryzyka Twojego całego portfela inwestycyjnego w jednym miejscu.</p>
+</div>
+<!-- Tool 4: Coming Soon -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 opacity-70 grayscale-[0.5] relative">
+<div class="absolute top-6 right-6 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            Wkrótce
+                        </div>
+<div class="w-14 h-14 bg-surface-variant rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">Kalkulator Inflacji</h3>
+<p class="text-on-surface-variant leading-relaxed">Sprawdź realnie, ile tracą na wartości Twoje oszczędności przy obecnej inflacji.</p>
+</div>
+<!-- Tool 5: Coming Soon -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 opacity-70 grayscale-[0.5] relative">
+<div class="absolute top-6 right-6 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            Wkrótce
+                        </div>
+<div class="w-14 h-14 bg-surface-variant rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="balance">balance</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">Lokaty vs Obligacje</h3>
+<p class="text-on-surface-variant leading-relaxed">Bezpośrednie porównanie rentowności najlepszych lokat bankowych i obligacji skarbowych.</p>
+</div>
+<!-- Tool 6: Coming Soon -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/10 opacity-70 grayscale-[0.5] relative">
+<div class="absolute top-6 right-6 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                            Wkrótce
+                        </div>
+<div class="w-14 h-14 bg-surface-variant rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-3xl" data-icon="public">public</span>
+</div>
+<h3 class="font-['Montserrat'] font-bold text-xl mb-3 text-on-surface">Kalkulator ETF</h3>
+<p class="text-on-surface-variant leading-relaxed">Symulacja długoterminowego inwestowania w tanie fundusze indeksowe ETF.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Advisory / CTA Area -->
+<section class="bg-surface-container-low py-20 overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+<div class="mb-8">
+<img alt="Financial Professional" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg mx-auto" data-alt="professional portrait of a confident finance expert with a warm smile in a modern office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1SmMj-7AwS8-GaH-XVvJsTAyxECVdOyahddkEMs2xDq67T8HIhWG37YK1QJO_eoDRvW-biDhi7bW5f4gdECGhIjL5QQk-FD9hayMI3XAVdJgP_HkX_84SEwREvzYWf1WZ34oAmyJhXfrIvDx-6gUXZ6agaQjZ3rPYNXgmcalaXHHJLND3xWZ5naljMX_T1Li_a23jKvZqWUYTOcOeC2l01MPoms2VGwgdmRbkmyeyd4kx1Kod86DSJS_OTwFLivWvGdM1QOaQtLU"/>
+</div>
+<h2 class="font-['Montserrat'] font-bold text-3xl mb-4">Potrzebujesz więcej wiedzy?</h2>
+<p class="max-w-xl text-on-surface-variant mb-10 text-lg">
+                    Dołącz do społeczności świadomych inwestorów i czytaj bloga Marcina Iwuca – Finanse Bardzo Osobiste.
+                </p>
+<a class="inline-flex items-center gap-3 font-bold text-primary group transition-all" href="#">
+                    Odwiedź Bloga FBO
+                    <span class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white group-hover:translate-x-2 transition-transform">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</span>
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#171717] dark:bg-black w-full py-12">
+<div class="flex flex-col md:flex-row justify-between items-start max-w-7xl mx-auto px-6 gap-12 md:gap-8">
+<div class="max-w-xs">
+<div class="font-['Montserrat'] font-bold text-lg text-white mb-6">FBO Narzędzia</div>
+<p class="font-['Source_Sans_3'] text-sm leading-relaxed text-neutral-400">
+                    Wspieramy Polaków w mądrym zarządzaniu pieniędzmi. Nasze kalkulatory są darmowe i zawsze będą.
+                </p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8 w-full md:w-auto">
+<div class="flex flex-col gap-4">
+<div class="text-white font-bold text-sm font-['Montserrat'] mb-2 uppercase tracking-widest">Nawigacja</div>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Kalkulatory</a>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Blog</a>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">O projekcie</a>
+</div>
+<div class="flex flex-col gap-4">
+<div class="text-white font-bold text-sm font-['Montserrat'] mb-2 uppercase tracking-widest">Ważne linki</div>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Projekt Marcina Iwuca</a>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Polityka prywatności</a>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Regulamin</a>
+<a class="text-neutral-400 hover:text-white transition-colors text-sm font-['Source_Sans_3']" href="#">Kontakt</a>
+</div>
+<div class="flex flex-col gap-4 col-span-2 sm:col-span-1">
+<div class="text-white font-bold text-sm font-['Montserrat'] mb-2 uppercase tracking-widest">Social Media</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors text-white" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-primary transition-colors text-white" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="play_circle">play_circle</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-neutral-800 flex flex-col md:flex-row justify-between gap-4">
+<p class="font-['Source_Sans_3'] text-sm leading-relaxed text-neutral-400">
+                © 2024 FBO Narzędzia. Wszystkie prawa zastrzeżone.
+            </p>
+<p class="font-['Source_Sans_3'] text-sm leading-relaxed text-neutral-500">
+                Created with passion for Financial Literacy
+            </p>
+</div>
+</footer>
+</body></html>
