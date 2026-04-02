@@ -8,13 +8,11 @@ const defaultProps = {
   nbpRate: 0.0575,
   wibor6m: 0.0588,
   depositRate: 0.036,
-  includeIke: false,
   horizonYears: 10,
   onInflationChange: vi.fn(),
   onNbpRateChange: vi.fn(),
   onWibor6mChange: vi.fn(),
   onDepositRateChange: vi.fn(),
-  onIncludeIkeChange: vi.fn(),
 };
 
 describe("AdvancedParams", () => {
@@ -39,18 +37,8 @@ describe("AdvancedParams", () => {
     render(<AdvancedParams {...defaultProps} />);
     await userEvent.click(screen.getByRole("button", { name: /parametry zaawansowane/i }));
     await userEvent.click(screen.getByRole("radio", { name: /rok po roku/i }));
-    // Should render horizonYears (10) individual year inputs
     const yearInputs = screen.getAllByRole("spinbutton");
-    // The 10 inflation inputs + 3 rate inputs = 13, but we only check at least 10
     expect(yearInputs.length).toBeGreaterThanOrEqual(10);
-  });
-
-  it("calls onIncludeIkeChange when IKE checkbox is toggled", async () => {
-    const onIncludeIkeChange = vi.fn();
-    render(<AdvancedParams {...defaultProps} onIncludeIkeChange={onIncludeIkeChange} />);
-    await userEvent.click(screen.getByRole("button", { name: /parametry zaawansowane/i }));
-    await userEvent.click(screen.getByRole("checkbox", { name: /ike/i }));
-    expect(onIncludeIkeChange).toHaveBeenCalledWith(true);
   });
 
   it("calls onNbpRateChange with decimal value when NBP input changes", async () => {
@@ -60,7 +48,6 @@ describe("AdvancedParams", () => {
     const nbpInput = screen.getByLabelText(/stopa referencyjna/i);
     await userEvent.clear(nbpInput);
     await userEvent.type(nbpInput, "6");
-    // The last call should have value 0.06 (6 / 100)
     const lastCall = onNbpRateChange.mock.calls.at(-1)?.[0] as number;
     expect(lastCall).toBeCloseTo(0.06, 5);
   });
