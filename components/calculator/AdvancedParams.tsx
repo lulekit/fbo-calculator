@@ -8,27 +8,24 @@ interface AdvancedParamsProps {
   nbpRate: number;
   wibor6m: number;
   depositRate: number;
-  includeIke: boolean;
   horizonYears: number;
   onInflationChange: (value: number[]) => void;
   onNbpRateChange: (value: number) => void;
   onWibor6mChange: (value: number) => void;
   onDepositRateChange: (value: number) => void;
-  onIncludeIkeChange: (value: boolean) => void;
 }
 
 type InflationMode = "single" | "yearly";
 
-// Uncontrolled-style percent input: holds local string state so clear+type works
-// correctly in tests and real usage alike. Calls onChange with decimal value on each change.
 interface PercentInputProps {
   id: string;
-  initialValue: number; // decimal, e.g. 0.0575
+  initialValue: number;
   step?: number;
   min?: number;
   max?: number;
   onChange: (value: number) => void;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 function PercentInput({
@@ -39,6 +36,7 @@ function PercentInput({
   max = 30,
   onChange,
   className,
+  style,
 }: PercentInputProps) {
   const [localValue, setLocalValue] = useState((initialValue * 100).toFixed(2));
 
@@ -56,6 +54,7 @@ function PercentInput({
         onChange(isNaN(v) ? 0 : v);
       }}
       className={className}
+      style={style}
     />
   );
 }
@@ -65,20 +64,22 @@ export function AdvancedParams({
   nbpRate,
   wibor6m,
   depositRate,
-  includeIke,
   horizonYears,
   onInflationChange,
   onNbpRateChange,
   onWibor6mChange,
   onDepositRateChange,
-  onIncludeIkeChange,
 }: AdvancedParamsProps) {
   const [expanded, setExpanded] = useState(false);
   const [inflationMode, setInflationMode] = useState<InflationMode>("single");
 
-  const inputClass =
-    "bg-slate-800 border border-slate-600 text-white rounded-[8px] px-3 py-2 text-sm w-28 focus:outline-none focus:border-blue-500";
-  const labelClass = "flex items-center gap-1.5 text-sm text-slate-300 font-medium";
+  const inputClass = "w-28 rounded-[8px] border px-3 py-2 text-sm focus:outline-none focus:ring-1";
+  const inputStyle: React.CSSProperties = {
+    borderColor: "var(--color-border)",
+    color: "var(--color-text-primary)",
+    backgroundColor: "#ffffff",
+  };
+  const labelStyle: React.CSSProperties = { color: "var(--color-text-secondary)" };
 
   return (
     <div className="mt-4">
@@ -86,46 +87,49 @@ export function AdvancedParams({
         type="button"
         aria-expanded={expanded}
         aria-controls="advanced-params-panel"
-        className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-slate-200"
+        className="flex items-center gap-2 text-sm font-medium transition-colors hover:text-[#d3544a]"
+        style={{ color: "var(--color-text-secondary)" }}
         onClick={() => setExpanded((v) => !v)}
       >
-        <span aria-label="Parametry zaawansowane" className="font-medium">
-          Parametry zaawansowane
-        </span>
+        <span aria-label="Parametry zaawansowane">Parametry zaawansowane</span>
         <span aria-hidden="true">{expanded ? "▲" : "▼"}</span>
       </button>
 
       {expanded && (
         <div
           id="advanced-params-panel"
-          className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2"
+          className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 rounded-lg border p-6 sm:grid-cols-2"
+          style={{
+            borderColor: "var(--color-border)",
+            backgroundColor: "var(--color-bg-surface)",
+          }}
         >
-          {/* Inflation */}
+          {/* Inflacja */}
           <div className="sm:col-span-2">
             <div className="mb-2 flex items-center gap-3">
-              <span className={labelClass}>
+              <span className="flex items-center gap-1.5 text-sm font-medium" style={labelStyle}>
                 Inflacja
                 <Tooltip text="Przewidywana roczna inflacja wpływa na oprocentowanie obligacji indeksowanych (COI, EDO, ROS, ROD). Wyższy poziom inflacji = wyższe odsetki." />
               </span>
-              <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-400">
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs" style={labelStyle}>
                 <input
                   type="radio"
                   name="inflation-mode"
                   value="single"
                   checked={inflationMode === "single"}
                   onChange={() => setInflationMode("single")}
-                  className="accent-blue-500"
+                  style={{ accentColor: "var(--color-primary)" }}
                 />
                 Jeden poziom
               </label>
-              <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-400">
+              <label className="flex cursor-pointer items-center gap-1.5 text-xs" style={labelStyle}>
                 <input
                   type="radio"
                   name="inflation-mode"
                   value="yearly"
                   checked={inflationMode === "yearly"}
                   onChange={() => setInflationMode("yearly")}
-                  className="accent-blue-500"
+                  style={{ accentColor: "var(--color-primary)" }}
                   aria-label="rok po roku"
                 />
                 Rok po roku
@@ -150,14 +154,19 @@ export function AdvancedParams({
                     onInflationChange(Array(12).fill(isNaN(v) ? 0 : v));
                   }}
                   className={inputClass}
+                  style={inputStyle}
                 />
-                <span className="text-sm text-slate-400">%</span>
+                <span className="text-sm" style={labelStyle}>
+                  %
+                </span>
               </div>
             ) : (
               <div className="flex flex-wrap gap-2">
                 {Array.from({ length: horizonYears }, (_, i) => (
                   <div key={i} className="flex flex-col items-center gap-0.5">
-                    <span className="text-xs text-slate-500">Rok {i + 1}</span>
+                    <span className="text-xs" style={{ color: "var(--color-text-muted)" }}>
+                      Rok {i + 1}
+                    </span>
                     <input
                       type="number"
                       step="0.1"
@@ -170,7 +179,8 @@ export function AdvancedParams({
                         next[i] = isNaN(v) ? 0 : v;
                         onInflationChange(next);
                       }}
-                      className="w-16 rounded-[8px] border border-slate-600 bg-slate-800 px-2 py-1.5 text-sm text-white focus:border-blue-500 focus:outline-none"
+                      className="w-16 rounded-[8px] border px-2 py-1.5 text-sm focus:outline-none"
+                      style={inputStyle}
                     />
                   </div>
                 ))}
@@ -178,9 +188,9 @@ export function AdvancedParams({
             )}
           </div>
 
-          {/* NBP Rate */}
+          {/* Stopa NBP */}
           <div className="flex flex-col gap-1">
-            <div className={labelClass}>
+            <div className="flex items-center gap-1.5 text-sm font-medium" style={labelStyle}>
               <label htmlFor="nbp-rate">Stopa referencyjna NBP</label>
               <Tooltip text="Główna stopa procentowa Narodowego Banku Polskiego. Wpływa na oprocentowanie obligacji ROR i DOR. Przy wysokiej stopie NBP obligacje krótkoterminowe stają się atrakcyjne." />
             </div>
@@ -190,14 +200,15 @@ export function AdvancedParams({
                 initialValue={nbpRate}
                 onChange={onNbpRateChange}
                 className={inputClass}
+                style={inputStyle}
               />
-              <span className="text-sm text-slate-400">%</span>
+              <span className="text-sm" style={labelStyle}>%</span>
             </div>
           </div>
 
           {/* WIBOR 6M */}
           <div className="flex flex-col gap-1">
-            <div className={labelClass}>
+            <div className="flex items-center gap-1.5 text-sm font-medium" style={labelStyle}>
               <label htmlFor="wibor-6m">WIBOR 6M</label>
               <Tooltip text="Warsaw Interbank Offered Rate — stopa, po której banki pożyczają sobie pieniądze na 6 miesięcy. Obligacje TOS mają oprocentowanie zablokowane na poziomie WIBOR 6M w momencie zakupu." />
             </div>
@@ -207,14 +218,15 @@ export function AdvancedParams({
                 initialValue={wibor6m}
                 onChange={onWibor6mChange}
                 className={inputClass}
+                style={inputStyle}
               />
-              <span className="text-sm text-slate-400">%</span>
+              <span className="text-sm" style={labelStyle}>%</span>
             </div>
           </div>
 
-          {/* Deposit Rate */}
+          {/* Oprocentowanie lokaty */}
           <div className="flex flex-col gap-1">
-            <div className={labelClass}>
+            <div className="flex items-center gap-1.5 text-sm font-medium" style={labelStyle}>
               <label htmlFor="deposit-rate">Oprocentowanie lokaty</label>
               <Tooltip text="Roczna stopa zwrotu z lokaty bankowej. Służy jako benchmark — odsetki z obligacji przelewanych są na lokatę i dalej pracują. Wpływa też bezpośrednio na linię benchmarku na wykresie." />
             </div>
@@ -224,28 +236,10 @@ export function AdvancedParams({
                 initialValue={depositRate}
                 onChange={onDepositRateChange}
                 className={inputClass}
+                style={inputStyle}
               />
-              <span className="text-sm text-slate-400">%</span>
+              <span className="text-sm" style={labelStyle}>%</span>
             </div>
-          </div>
-
-          {/* IKE checkbox */}
-          <div className="flex items-center gap-3 sm:col-span-2">
-            <input
-              id="include-ike"
-              type="checkbox"
-              checked={includeIke}
-              onChange={(e) => onIncludeIkeChange(e.target.checked)}
-              className="h-4 w-4 accent-blue-500"
-              aria-label="IKE Obligacje"
-            />
-            <label
-              htmlFor="include-ike"
-              className="flex cursor-pointer items-center gap-1.5 text-sm text-slate-300"
-            >
-              IKE Obligacje (brak podatku Belki)
-              <Tooltip text="Konto Indywidualne Emerytalne. Pozwala uniknąć 19% podatku Belki od zysku. W zamian pobierana jest roczna opłata administracyjna (malejąca z 0,16% do 0,10% po 9 latach). Opłacalne szczególnie przy długim horyzoncie." />
-            </label>
           </div>
         </div>
       )}

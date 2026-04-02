@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="pl"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kalkulator Obligacji Skarbowych - FBO Narzędzia</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Source+Sans+3:wght@400;600&amp;family=Public+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #fcf9f8;
+            color: #2e2e2e;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-high": "#eae7e7",
+                "background": "#fcf9f8",
+                "secondary": "#5f5e5e",
+                "tertiary-container": "#2178c3",
+                "surface-variant": "#e4e2e1",
+                "on-error": "#ffffff",
+                "primary": "#d3544a",
+                "on-primary-fixed": "#410002",
+                "surface-container-highest": "#e4e2e1",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#474746",
+                "surface": "#f4f4f4",
+                "on-primary-container": "#fffbff",
+                "on-background": "#1b1c1c",
+                "on-secondary-container": "#636262",
+                "outline-variant": "#dfbfbb",
+                "on-tertiary": "#ffffff",
+                "primary-container": "#c74b42",
+                "inverse-on-surface": "#f3f0f0",
+                "surface-bright": "#fcf9f8",
+                "on-primary": "#ffffff",
+                "on-secondary-fixed": "#1c1b1b",
+                "on-error-container": "#93000a",
+                "on-tertiary-container": "#fdfcff",
+                "tertiary-fixed-dim": "#9fcaff",
+                "on-surface-variant": "#58413f",
+                "error": "#ba1a1a",
+                "secondary-fixed": "#e5e2e1",
+                "inverse-surface": "#303030",
+                "on-tertiary-fixed-variant": "#00497e",
+                "tertiary-fixed": "#d2e4ff",
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#1b1c1c",
+                "inverse-primary": "#ffb4ab",
+                "surface-dim": "#dcd9d9",
+                "surface-container": "#f0eded",
+                "on-tertiary-fixed": "#001d37",
+                "surface-container-low": "#f6f3f2",
+                "primary-fixed": "#ffdad6",
+                "outline": "#8b716e",
+                "on-primary-fixed-variant": "#881d1a",
+                "tertiary": "#005ea1",
+                "secondary-fixed-dim": "#c8c6c5",
+                "secondary-container": "#e2dfde",
+                "primary-fixed-dim": "#ffb4ab",
+                "on-secondary": "#ffffff",
+                "surface-tint": "#a9362e"
+              },
+              fontFamily: {
+                "headline": ["Montserrat"],
+                "body": ["Source Sans 3"],
+                "label": ["Source Sans 3"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<nav class="bg-white dark:bg-zinc-950 border-b border-[#e6e6e6] dark:border-zinc-800 sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-7xl mx-auto">
+<div class="brand-font font-bold text-[#d3544a] text-xl uppercase tracking-tight">
+                FBO <span class="font-light normal-case">Narzędzia</span>
+</div>
+<div class="hidden md:flex items-center gap-8 font-['Source_Sans_3'] text-base font-normal dark:text-zinc-300">
+<a class="text-[#d3544a] font-bold border-b-2 border-[#d3544a] pb-1" href="#">Kalkulatory</a>
+<a class="text-[#2e2e2e] dark:text-zinc-400 hover:text-[#d3544a] transition-colors" href="#">Blog</a>
+<a class="text-[#2e2e2e] dark:text-zinc-400 hover:text-[#d3544a] transition-colors" href="#">O projekcie</a>
+</div>
+<button class="bg-[#d3544a] text-white px-5 py-2 rounded-lg font-semibold hover:opacity-80 transition-opacity active:scale-95 duration-100">
+                Zaloguj się
+            </button>
+</div>
+</nav>
+<main class="flex-grow max-w-7xl mx-auto px-6 py-12 w-full">
+<!-- Page Title Area -->
+<header class="mb-12">
+<h1 class="text-4xl md:text-5xl font-extrabold text-[#1b1c1c] uppercase tracking-tight mb-4">Kalkulator Obligacji Skarbowych</h1>
+<p class="text-lg text-secondary max-w-2xl">Porównaj 7 typów obligacji skarbowych i sprawdź ile zarobisz.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-10 gap-8 mb-12">
+<!-- Left Column: Calculator Form -->
+<div class="lg:col-span-7">
+<div class="bg-white rounded-lg shadow-sm border border-[#e6e6e6] p-8 h-full">
+<h2 class="text-xl font-bold uppercase mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_applications</span>
+                        Parametry inwestycji
+                    </h2>
+<div class="space-y-10">
+<!-- Investment Amount -->
+<div>
+<label class="block text-sm font-semibold text-secondary uppercase mb-3">Kwota inwestycji</label>
+<div class="relative max-w-md">
+<input class="w-full border-[#e6e6e6] rounded-lg py-3 px-4 focus:ring-primary focus:border-primary tabular-nums text-lg" type="number" value="10000"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-secondary font-semibold">PLN</span>
+</div>
+</div>
+<!-- Investment Period -->
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="block text-sm font-semibold text-secondary uppercase">Okres inwestycji</label>
+<span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">3 lata</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="10" min="1" type="range" value="3"/>
+<div class="flex justify-between mt-2 text-xs text-secondary font-medium px-1">
+<span>1 rok</span>
+<span>10 lat</span>
+</div>
+</div>
+<!-- Bond Types -->
+<div>
+<label class="block text-sm font-semibold text-secondary uppercase mb-4">Typ obligacji (możesz wybrać kilka)</label>
+<div class="flex flex-wrap gap-3">
+<button class="px-4 py-2 rounded-full border border-[#e6e6e6] text-secondary font-semibold hover:border-primary transition-colors">ROR</button>
+<button class="px-4 py-2 rounded-full border border-[#e6e6e6] text-secondary font-semibold hover:border-primary transition-colors">DOR</button>
+<button class="px-4 py-2 rounded-full border border-[#e6e6e6] text-secondary font-semibold hover:border-primary transition-colors">TOS</button>
+<button class="px-4 py-2 rounded-full bg-primary text-white font-bold border border-primary shadow-md">COI</button>
+<button class="px-4 py-2 rounded-full bg-primary text-white font-bold border border-primary shadow-md">EDO</button>
+<button class="px-4 py-2 rounded-full border border-[#e6e6e6] text-secondary font-semibold hover:border-primary transition-colors">ROS</button>
+<button class="px-4 py-2 rounded-full border border-[#e6e6e6] text-secondary font-semibold hover:border-primary transition-colors">ROD</button>
+</div>
+</div>
+<!-- IKE Toggle -->
+<div class="flex items-center gap-3 bg-surface p-4 rounded-lg">
+<input class="w-5 h-5 text-primary border-[#e6e6e6] rounded focus:ring-primary" id="ike" type="checkbox"/>
+<label class="font-semibold text-[#1b1c1c] flex items-center gap-2 cursor-pointer" for="ike">
+                                Uwzględnij konto IKE
+                                <span class="material-symbols-outlined text-secondary text-sm cursor-help" title="Zwolnienie z podatku Belki">info</span>
+</label>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary text-white py-4 rounded-lg font-bold uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calculate</span>
+                            Oblicz
+                        </button>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary Card -->
+<div class="lg:col-span-3">
+<div class="bg-white rounded-lg shadow-sm border border-[#e6e6e6] p-6 sticky top-24">
+<h2 class="text-lg font-bold uppercase mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">insights</span>
+                        Podsumowanie
+                    </h2>
+<div class="space-y-6">
+<div class="flex flex-col gap-1 p-4 bg-surface rounded-lg">
+<span class="text-xs font-semibold text-secondary uppercase">Najlepsza stopa zwrotu</span>
+<span class="text-2xl font-extrabold text-[#48c237] tabular-nums">8,20%</span>
+</div>
+<div class="flex flex-col gap-1 p-4 bg-surface rounded-lg">
+<span class="text-xs font-semibold text-secondary uppercase">Najwyższy zysk</span>
+<span class="text-2xl font-extrabold text-[#48c237] tabular-nums">2 460 zł</span>
+</div>
+<div class="flex flex-col gap-1 p-4 bg-surface rounded-lg">
+<span class="text-xs font-semibold text-secondary uppercase">Najgorszy wynik</span>
+<span class="text-2xl font-extrabold text-secondary tabular-nums">5,10%</span>
+</div>
+<div class="pt-4 border-t border-[#e6e6e6] flex items-center gap-2 text-xs text-secondary italic">
+<span class="material-symbols-outlined text-sm">schedule</span>
+                            Zaktualizowano: kwiecień 2024
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Results Section -->
+<section class="mt-16 space-y-8">
+<div class="flex justify-between items-end border-b border-[#e6e6e6] pb-4">
+<h2 class="text-2xl font-extrabold uppercase tracking-tight">Wyniki porównania</h2>
+<button class="flex items-center gap-2 text-primary font-bold text-sm hover:underline">
+<span class="material-symbols-outlined text-lg">download</span>
+                    Eksportuj PDF
+                </button>
+</div>
+<!-- Comparison Chart -->
+<div class="bg-white rounded-lg border border-[#e6e6e6] p-8">
+<div class="h-64 flex items-end justify-between gap-4 md:gap-8 px-4">
+<!-- ROR -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container rounded-t-sm h-[50%] transition-all group-hover:brightness-95"></div>
+<span class="mt-3 font-bold text-xs">ROR</span>
+</div>
+<!-- DOR -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container rounded-t-sm h-[55%] transition-all group-hover:brightness-95"></div>
+<span class="mt-3 font-bold text-xs">DOR</span>
+</div>
+<!-- TOS -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container rounded-t-sm h-[65%] transition-all group-hover:brightness-95"></div>
+<span class="mt-3 font-bold text-xs">TOS</span>
+</div>
+<!-- COI -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary rounded-t-sm h-[85%] transition-all group-hover:brightness-110 relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary">8.2%</span>
+</div>
+<span class="mt-3 font-bold text-xs text-primary">COI</span>
+</div>
+<!-- EDO -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-primary rounded-t-sm h-[100%] transition-all group-hover:brightness-110 relative">
+<span class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-primary">MAX</span>
+</div>
+<span class="mt-3 font-bold text-xs text-primary">EDO</span>
+</div>
+<!-- ROS -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container rounded-t-sm h-[80%] transition-all group-hover:brightness-95"></div>
+<span class="mt-3 font-bold text-xs">ROS</span>
+</div>
+<!-- ROD -->
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-secondary-container rounded-t-sm h-[90%] transition-all group-hover:brightness-95"></div>
+<span class="mt-3 font-bold text-xs">ROD</span>
+</div>
+</div>
+<div class="mt-12 flex justify-center gap-6 text-xs text-secondary font-medium">
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-primary rounded-full"></span>Wybrane obligacje</div>
+<div class="flex items-center gap-2"><span class="w-3 h-3 bg-secondary-container rounded-full"></span>Inne warianty</div>
+</div>
+</div>
+<!-- Results Table -->
+<div class="overflow-x-auto rounded-lg border border-[#e6e6e6]">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface border-b border-[#e6e6e6] text-xs font-bold uppercase text-secondary">
+<th class="px-6 py-4">Typ</th>
+<th class="px-6 py-4">Oprocentowanie</th>
+<th class="px-6 py-4">Zysk brutto</th>
+<th class="px-6 py-4">Podatek</th>
+<th class="px-6 py-4">Zysk netto</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e6e6e6] tabular-nums">
+<tr class="hover:bg-background transition-colors">
+<td class="px-6 py-4 font-bold text-primary">EDO (10-letnie)</td>
+<td class="px-6 py-4">8,20%</td>
+<td class="px-6 py-4">2 460,00 zł</td>
+<td class="px-6 py-4">467,40 zł</td>
+<td class="px-6 py-4 font-bold text-[#48c237]">+1 992,60 zł</td>
+</tr>
+<tr class="bg-[#fcf9f8] hover:bg-background transition-colors">
+<td class="px-6 py-4 font-bold text-primary">COI (4-letnie)</td>
+<td class="px-6 py-4">7,50%</td>
+<td class="px-6 py-4">2 250,00 zł</td>
+<td class="px-6 py-4">427,50 zł</td>
+<td class="px-6 py-4 font-bold text-[#48c237]">+1 822,50 zł</td>
+</tr>
+<tr class="hover:bg-background transition-colors">
+<td class="px-6 py-4 font-bold">TOS (3-letnie)</td>
+<td class="px-6 py-4">6,85%</td>
+<td class="px-6 py-4">2 055,00 zł</td>
+<td class="px-6 py-4">390,45 zł</td>
+<td class="px-6 py-4 font-bold">+1 664,55 zł</td>
+</tr>
+<tr class="bg-[#fcf9f8] hover:bg-background transition-colors">
+<td class="px-6 py-4 font-bold">DOR (2-letnie)</td>
+<td class="px-6 py-4">6,25%</td>
+<td class="px-6 py-4">1 250,00 zł</td>
+<td class="px-6 py-4">237,50 zł</td>
+<td class="px-6 py-4 font-bold">+1 012,50 zł</td>
+</tr>
+<tr class="hover:bg-background transition-colors">
+<td class="px-6 py-4 font-bold">ROR (1-roczne)</td>
+<td class="px-6 py-4">5,75%</td>
+<td class="px-6 py-4">575,00 zł</td>
+<td class="px-6 py-4">109,25 zł</td>
+<td class="px-6 py-4 font-bold">+465,75 zł</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#171717] dark:bg-black border-t border-zinc-800 mt-20">
+<div class="flex flex-col md:flex-row justify-between items-center px-6 py-12 w-full max-w-7xl mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-['Montserrat'] font-extrabold text-white text-2xl">
+                    FBO <span class="font-normal text-zinc-400">Narzędzia</span>
+</div>
+<div class="font-['Source_Sans_3'] text-sm text-zinc-400">
+                    Projekt Marcina Iwucia © 2024
+                </div>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-['Source_Sans_3'] text-sm text-zinc-400">
+<a class="text-zinc-500 hover:text-white transition-colors hover:text-[#d3544a]" href="#">Polityka prywatności</a>
+<a class="text-zinc-500 hover:text-white transition-colors hover:text-[#d3544a]" href="#">Regulamin</a>
+<a class="text-zinc-500 hover:text-white transition-colors hover:text-[#d3544a]" href="#">Kontakt</a>
+</div>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-[#d3544a] hover:text-[#d3544a] transition-all" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-[#d3544a] hover:text-[#d3544a] transition-all" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+</div>
+</div>
+</footer>
+</body></html>
