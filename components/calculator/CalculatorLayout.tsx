@@ -166,7 +166,7 @@ export function CalculatorLayout() {
                     onChange={(e) =>
                       setParams({ horizonYears: parseInt(e.target.value, 10) })
                     }
-                    className="h-2 w-full cursor-pointer appearance-none rounded-lg"
+                    className="w-full cursor-pointer"
                     style={{ accentColor: "var(--color-primary)" }}
                   />
                   <div
