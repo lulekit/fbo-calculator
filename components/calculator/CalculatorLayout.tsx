@@ -266,12 +266,10 @@ export function CalculatorLayout() {
                 wibor6m={params.wibor6m}
                 depositRate={params.depositRate}
                 horizonYears={params.horizonYears}
-                includeIke={params.includeIke}
                 onInflationChange={(v) => setParams({ inflationByYear: v })}
                 onNbpRateChange={(v) => setParams({ nbpRate: v })}
                 onWibor6mChange={(v) => setParams({ wibor6m: v })}
                 onDepositRateChange={(v) => setParams({ depositRate: v })}
-                onIncludeIkeChange={(v) => setParams({ includeIke: v })}
               />
             </div>
           </div>
